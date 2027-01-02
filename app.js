@@ -547,7 +547,7 @@ addEventListener('focus', async () => {
   } catch { /* the next save will say what is wrong */ }
 });
 
-load().then(() => {
+if (!LEAVING) load().then(() => {
   S.month = S.now = thisMonth(); S.day = today();
   freshDates();
   render();

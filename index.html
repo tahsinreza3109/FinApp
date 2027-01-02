@@ -12,11 +12,12 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
+<link rel="expect" href="#end" blocking="render">
 </head>
 <body>
 <div class="glow" aria-hidden="true"><i></i><i></i></div>
 <header class="top">
-  <div class="brand"><h1><a href="#home"><img src="icon.svg" alt="" width="30" height="30">TrackBud</a></h1><nav class="apps" aria-label="Parts"><a href="./" aria-current="page">Finance</a><a href="fit.html">Fitness</a></nav></div>
+  <div class="brand"><h1><a href="#home"><img src="icon.svg" alt="" width="30" height="30">TrackBud</a></h1><nav class="apps" aria-label="Parts"><a href="./" aria-current="page">Finance</a><a href="fit.html">Fitness</a><i></i></nav></div>
   <div class="stepper"><button type="button" data-act="month" data-id="-1" aria-label="Month before" data-icon="left"></button><strong id="month"></strong><button type="button" data-act="month" data-id="1" aria-label="Month after" data-icon="right"></button></div>
   <div class="right"><button type="button" class="quiet" id="sync" data-act="sync"></button><button type="button" class="quiet" id="undo" data-act="undo" title="Take back the last change" data-icon="undo" hidden>Undo</button><a class="quiet" id="to-entries" data-icon="list" href="#entries">Entries</a></div>
 </header>
@@ -52,6 +53,7 @@
 </main>
 <main id="entries" hidden></main>
 <nav class="tabs" aria-label="Pages"><i class="slide"></i><button type="button" data-act="tab" data-id="home" data-icon="home">Home</button><button type="button" data-act="tab" data-id="move" data-icon="swap">Move</button><button type="button" data-act="tab" data-id="in" data-icon="income">Money in</button><button type="button" data-act="tab" data-id="owes" data-icon="receipt">Owed</button><button type="button" data-act="tab" data-id="entries" data-icon="list">Entries</button></nav>
+<a class="hop" href="fit.html" data-icon="dumbbell" aria-label="Go to Fitness">Fitness</a>
 <dialog id="dlg" aria-labelledby="dlg-title"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="icons.js"></script>
@@ -59,5 +61,6 @@
 <script src="qr.js"></script>
 <script src="sync.js"></script>
 <script src="app.js"></script>
+<i id="end" hidden></i>
 </body>
 </html>

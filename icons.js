@@ -40,6 +40,15 @@ const ICON = {
   swap: 'M4 8.5h15M15.5 5 19 8.5 15.5 12M20 15.5H5M8.5 12 5 15.5 8.5 19', income: 'M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16v3A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-3',
   receipt: 'M6 3.5h12v17l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5zM9 8h6M9 12h6', list: 'M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01', pie: 'M11 4a8.3 8.3 0 1 0 9 9h-9zM14.5 3.5a7.5 7.5 0 0 1 6 6h-6z',
 };
+/* TrackBud opens on the side used last. Coming from the other side, the page is simply there, without its opening show. */
+let LEAVING = false, QUICK = false;
+try {
+  const side = location.pathname.endsWith('fit.html') ? 'fit.html' : './', open = sessionStorage.getItem('track.open');
+  sessionStorage.setItem('track.open', '1');
+  if (!open && side === './' && !location.hash && !location.search && localStorage.getItem('track.side') === 'fit.html') { LEAVING = true; location.replace('fit.html'); }
+  else { localStorage.setItem('track.side', side); QUICK = !!open; document.documentElement.classList.toggle('quick', QUICK); }
+} catch { /* storage is off: open as usual */ }
+document.addEventListener('click', e => { if (e.target.closest?.('.apps a[aria-current]')) e.preventDefault(); });
 const icon = name => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[name] || ICON.plate}"/></svg>`;
 for (const el of document.querySelectorAll('[data-icon]')) el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon));
 

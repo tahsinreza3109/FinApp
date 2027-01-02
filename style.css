@@ -17,7 +17,7 @@ strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
 small { display: block; font-size: .85rem; color: var(--soft); } .hint { color: var(--soft); font-size: .9rem; } code { overflow-wrap: anywhere; }
 :focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 
-.top, main { max-width: 1480px; margin: 0 auto; padding: 0 24px; }
+.top, main { max-width: 1640px; margin: 0 auto; padding: 0 24px; }
 .top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 66px; } .top a { color: inherit; text-decoration: none; }
 .right { grid-column: 3; justify-self: end; display: flex; gap: 8px; } .right .quiet { min-height: 38px; padding: 7px 16px; border: 1px solid var(--line); border-radius: 99px; background: #ffffff0f; color: var(--ink); font-size: .95rem; } .right .quiet:hover { background: #ffffff21; }
 .stepper { display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 99px; background: #ffffff0f; } .stepper strong { min-width: 9.500em; text-align: center; }
@@ -77,7 +77,7 @@ dialog { border-radius: 24px; background: linear-gradient(155deg, #143526, #0816
   .fit #home { width: 100%; flex: 1; min-height: 0; } .fit .side { min-height: 0; } .fit .side > * { flex-shrink: 0; }
   .fit .side > .grow { flex: 1 1 0; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #ffffff33 transparent; }
 }
-@media (min-width: 1101px) and (max-height: 840px) { .top { min-height: 56px; } .side, #home { gap: 12px; } .panel { padding: 13px 20px; gap: 9px; } .tile { min-height: 108px; padding: 12px 18px; } .tile.total { min-height: 104px; } .tile.total strong { font-size: 2.700rem; } form { gap: 9px; } .weeks i { height: 86px; } .ring { grid-template-columns: 156px minmax(0, 1fr); } main { padding-bottom: 14px; } }
+@media (min-width: 1101px) and (max-height: 840px) { .side, #home { gap: 12px; } .panel { padding: 13px 20px; gap: 9px; } .tile { min-height: 108px; padding: 12px 18px; } .tile.total { min-height: 104px; } .tile.total strong { font-size: 2.700rem; } form { gap: 9px; } .weeks i { height: 86px; } .ring { grid-template-columns: 156px minmax(0, 1fr); } main { padding-bottom: 14px; } }
 @media (max-width: 1360px) { .charts { gap: 16px; } .ring { grid-template-columns: 140px minmax(0, 1fr); gap: 12px; } .donut p strong { font-size: 1.100rem; } #move .mini { display: none; } }
 @media (max-width: 1600px) { #move .mini { display: none; } }
 @media (max-width: 1100px) { #home { grid-template-columns: minmax(0, 1fr); } }
@@ -133,9 +133,7 @@ dialog[open] { animation: rise .2s ease-out; } @keyframes rise { from { opacity:
 
 
 /* ---------- Money and Fitness ---------- */
-@view-transition { navigation: auto; }
-.brand { display: flex; align-items: center; gap: 20px; } .apps { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 99px; background: #ffffff0f; } .apps a { padding: 6px 15px; border-radius: 99px; color: var(--soft); font-size: .95rem; } .apps a:hover { color: var(--ink); } .apps [aria-current] { background: #45e69c29; color: #c9f7df; box-shadow: inset 0 0 0 1px #45e69c59; font-weight: 600; }
-@media (max-width: 700px) { .brand h1 { display: none; } .apps a { padding: 9px 15px; } }
+.brand { display: flex; align-items: center; }
 
 /* ---------- icons and the same dock as Fitness ---------- */
 .ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } h2 .ico { color: var(--lime); } .panel h2 { display: flex; align-items: center; gap: 9px; }
@@ -143,3 +141,26 @@ dialog[open] { animation: rise .2s ease-out; } @keyframes rise { from { opacity:
 .primary { background: linear-gradient(180deg, #6bf3b4, #35d48a); box-shadow: 0 6px 24px #45e69c3d, inset 0 1px 0 #ffffff80; } .primary:hover { background: linear-gradient(180deg, #84f8c3, #45e69c); }
 @media (max-width: 700px) { .tabs { border-radius: 28px; background: #0c2117c7; backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5); } .tabs button { display: grid; justify-items: center; gap: 2px; padding: 7px 0 6px; font-size: .75rem; border-radius: 22px; color: #93ab9f; } .tabs .ico { width: 21px; height: 21px; } .tabs { gap: 0; padding: 6px; } .tabs button { position: relative; } .tabs [aria-current=page] { background: none; } .slide { position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / 5); border-radius: 22px; background: linear-gradient(180deg, #45e69c40, #45e69c1a); box-shadow: inset 0 0 0 1px #45e69c59; transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .46s cubic-bezier(.32, .72, 0, 1); } html, body { overflow-x: clip; touch-action: pan-y pinch-zoom; } #undo { font-size: 0 !important; gap: 0; padding: 7px 11px; } }
 @media (prefers-reduced-motion: reduce) { .glow i { animation: none; } }
+@media (min-width: 701px) and (max-width: 1100px) { .top, main { padding-left: 16px; padding-right: 16px; } }
+
+/* ---------- the same on both pages: keep this block equal in style.css and fit.css ---------- */
+.top { min-height: 66px; } .brand { gap: 18px; } .brand h1 { font: 600 19px/30px "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: 0; white-space: nowrap; }
+.apps { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0; flex: none; width: 176px; height: 42px; padding: 3px; border: 1px solid #ffffff1c; border-radius: 99px; background: #ffffff0d; }
+.apps a, .apps a[aria-current] { position: relative; display: grid; place-items: center; padding: 0; border-radius: 99px; background: none; box-shadow: none; font: 600 14px/20px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; letter-spacing: 0; color: #93ab9f; text-decoration: none; -webkit-tap-highlight-color: transparent; } .apps a[aria-current] { color: #c9f7df; }
+.apps i { pointer-events: none; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 99px; background: linear-gradient(180deg, #45e69c40, #45e69c1a); box-shadow: inset 0 0 0 1px #45e69c59; } .apps a:last-child[aria-current] ~ i, .apps:has(a:last-of-type[aria-current]) i { transform: translateX(100%); }
+#sync { height: 40px; min-height: 40px; padding: 0 16px; font: 400 14px/20px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; white-space: nowrap; }
+.hop { display: none; }
+@media (max-width: 1280px) { .brand h1, .brand h1 a { font-size: 0; gap: 0; } }
+@media (max-width: 1100px) { .brand h1 { display: none; } }
+@media (max-width: 700px) {
+  .top { min-height: 0; padding: max(10px, env(safe-area-inset-top)) 14px 0; gap: 10px; }
+  .tabs { inset: auto 78px calc(12px + env(safe-area-inset-bottom)) 10px; height: 68px; } .tabs button { min-height: 0; padding: 0; align-content: center; font: 400 12px/16px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; letter-spacing: -.01em; } .tabs .ico, .hop .ico { width: 22px; height: 22px; }
+  .hop { position: fixed; z-index: 5; right: 10px; bottom: calc(12px + env(safe-area-inset-bottom)); width: 62px; height: 68px; display: grid; justify-items: center; align-content: center; gap: 2px; border: 1px solid #45e69c59; border-radius: 28px; background: linear-gradient(180deg, #1c5b3ee6, #0c2c1de6); color: #c9f7df; font: 600 12px/16px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; text-decoration: none; box-shadow: 0 16px 40px #000c; transition: transform .15s; -webkit-tap-highlight-color: transparent; } .hop:active { transform: scale(.93); }
+}
+/* Finance sits on the left and Fitness on the right. The header and the dock stay still while the page moves. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+.brand h1 { view-transition-name: brand; } .apps { view-transition-name: apps; } .apps i { view-transition-name: here; } #sync { view-transition-name: sync; } .tabs { view-transition-name: dock; } .hop { view-transition-name: hop; }
+::view-transition { background: #030605; } ::view-transition-group(*) { animation-duration: .36s; animation-timing-function: cubic-bezier(.32, .72, 0, 1); }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation: .36s cubic-bezier(.32, .72, 0, 1) both; } ::view-transition-old(root) { animation-name: side-out; } ::view-transition-new(root) { animation-name: side-in; }
+@keyframes side-out { to { transform: translateX(70px); opacity: 0; } } @keyframes side-in { from { transform: translateX(-70px); opacity: 0; } }
+@media (max-width: 700px) { @keyframes side-out { to { transform: translateX(100%); opacity: 1; } } @keyframes side-in { from { transform: translateX(-100%); opacity: 1; } } }

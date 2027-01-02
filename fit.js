@@ -134,7 +134,7 @@ function moveBall(date, kg) {
   const moved = from.fresh || from.date !== date || from.kg !== kg;
   S.ball = { date, kg, range: S.range };
   cancelAnimationFrame(roll);
-  if (CALM.matches || !moved) return put(b[0], b[1], kg);
+  if (CALM.matches || !moved || (from.fresh && QUICK)) return put(b[0], b[1], kg);
   let t0; put(a[0], a[1], from.kg);
   roll = requestAnimationFrame(function step(t) {
     t0 ??= t; const e = 1 - (1 - Math.min(1, (t - t0) / 900)) ** 4;

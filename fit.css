@@ -24,8 +24,7 @@ small { font-size: 13px; color: var(--dim); } b { font-weight: 600; } ul { list-
 .orb, .pill, .step { display: grid; place-items: center; height: 40px; border: 1px solid var(--line); border-radius: 99px; background: #ffffff0d; transition: background .2s, border-color .2s, transform .15s; } .orb, .step { width: 40px; flex: none; } .pill { padding: 0 16px; display: inline-flex; align-items: center; white-space: nowrap; font-size: 14px; } :is(.orb, .pill, .step):hover:enabled { background: #45e69c24; border-color: #45e69c66; } :is(.orb, .step):active:enabled { transform: scale(.92); }
 .step { width: 34px; height: 34px; } .step .ico { width: 16px; height: 16px; }
 
-.top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 12px 24px; width: 100%; max-width: 1640px; margin: 0 auto; }
-@view-transition { navigation: auto; }
+.top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 0 24px; width: 100%; max-width: 1640px; margin: 0 auto; }
 .top h1 { font-size: 19px; white-space: nowrap; display: flex; align-items: center; gap: 10px; } .top img { display: block; border-radius: 8px; } .brand { display: flex; align-items: center; gap: 18px; }
 .apps, .seg { display: flex; flex: none; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 99px; background: #ffffff0a; } .apps a, .seg button { padding: 7px 15px; border-radius: 99px; color: var(--dim); text-decoration: none; font-size: 14px; white-space: nowrap; transition: background .2s, color .2s; } .apps a:hover, .seg button:hover { color: var(--ink); } .apps [aria-current], .seg [aria-pressed=true] { background: #45e69c29; color: var(--pale); box-shadow: inset 0 0 0 1px #45e69c59; font-weight: 600; }
 .light { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--dim); } .light.ok { background: var(--hot); box-shadow: 0 0 10px var(--hot); } .light.bad { background: var(--bad); } .light.busy { animation: busy 1s infinite alternate; } @keyframes busy { to { opacity: .25; } }
@@ -94,13 +93,13 @@ dialog { border: 0; padding: 0; color: var(--ink); background: linear-gradient(1
 
 #toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: #143a29f5; border: 1px solid #45e69c66; color: var(--ink); border-radius: 99px; padding: 11px 20px; opacity: 0; pointer-events: none; transition: .3s var(--ease); z-index: 9; max-width: calc(100vw - 32px); box-shadow: 0 12px 34px #000a; } #toast.on { opacity: 1; transform: translate(-50%, 0); } #toast.bad { background: #6e2420; border-color: var(--bad); border-radius: 18px; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } } @keyframes slide { from { opacity: 0; transform: translateX(var(--from, 40px)); } }
-body:not(.ready) :is(.card, .stat, .note) { animation: rise .6s var(--ease) backwards; } body:not(.ready) #rings { animation-delay: .07s; } body:not(.ready) :is(#food, #train) { animation-delay: .12s; } body:not(.ready) #day > * { animation-delay: .18s; }
+html:not(.quick) body:not(.ready) :is(.card, .stat, .note) { animation: rise .6s var(--ease) backwards; } body:not(.ready) #rings { animation-delay: .07s; } body:not(.ready) :is(#food, #train) { animation-delay: .12s; } body:not(.ready) #day > * { animation-delay: .18s; }
 
 /* On a laptop the page fits one window. Long lists scroll inside their own card. */
 @media (min-width: 1101px) and (min-height: 680px) { body { height: 100dvh; overflow: hidden; } main { min-height: 0; grid-template-rows: minmax(224px, .62fr) minmax(0, 1fr); } #food, #train, #day { overflow: auto; scrollbar-width: thin; scrollbar-color: #ffffff2b #0000; } #hero, #rings { min-height: 0; } .canvas { min-height: 0; } }
 @media (min-width: 1101px) and (max-height: 820px) { .card { padding: 14px 18px; } main { padding-bottom: 14px; gap: 12px; } .stat { min-height: 64px; padding: 7px 14px; } .legend button { padding: 5px 10px; } .big { font-size: 78px; } #day { gap: 8px; } .lift { padding: 2px 6px; } .foot { margin-top: 8px; } .hold { margin-top: 6px; font-size: 12px; } .card > header { margin-bottom: 8px; } .find { margin: 9px 0 8px; } .find input { height: 40px; } .foods { gap: 6px; } .foods button:not(.link, .new) { padding: 7px 4px 6px; } .foods .ico { width: 21px; height: 21px; } .foods .link { padding: 2px; } #eaten { margin-top: 4px; } #eaten li { min-height: 50px; } .dialwrap { max-width: 186px; } #kg-note { margin-bottom: 4px; } .primary { padding: 9px 18px; } }
 @media (max-width: 1280px) { .brand h1 { font-size: 0; gap: 0; } }
-@media (max-width: 1100px) and (min-width: 721px) { main { grid-template-columns: 1fr 1fr; } #hero, #rings { grid-column: 1 / -1; } #day { grid-column: 1 / -1; } .top { grid-template-columns: auto 1fr auto; padding: 12px 16px; gap: 10px; } .strip { justify-content: center; gap: 2px; } .brand h1 { display: none; } #sync { padding: 0 12px; } main { padding: 2px 16px 20px; } .dot { width: 39px; } .legend { grid-template-columns: repeat(3, 1fr); } #day { display: grid; grid-template-columns: repeat(3, 1fr); } #day > header, .note { grid-column: 1 / -1; } #day .bars { flex: 0 1 90px; } }
+@media (max-width: 1100px) and (min-width: 721px) { main { grid-template-columns: 1fr 1fr; } #hero, #rings { grid-column: 1 / -1; } #day { grid-column: 1 / -1; } .top { grid-template-columns: auto 1fr auto; padding: 0 16px; gap: 10px; } .strip { justify-content: center; gap: 2px; } .brand h1 { display: none; } #sync { padding: 0 12px; } main { padding: 2px 16px 20px; } .dot { width: 39px; } .legend { grid-template-columns: repeat(3, 1fr); } #day { display: grid; grid-template-columns: repeat(3, 1fr); } #day > header, .note { grid-column: 1 / -1; } #day .bars { flex: 0 1 90px; } }
 @media (max-width: 720px) {
   .top { grid-template-columns: 1fr auto; padding: max(10px, env(safe-area-inset-top)) 14px 10px; gap: 10px; } .strip { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 0; } .strip .step { width: 28px; border: 0; background: none; } .brand h1, .wide { display: none; } .apps a { padding: 9px 15px; }
   main { display: flex; flex-direction: column; gap: 12px; padding: 0 14px calc(104px + env(safe-area-inset-bottom)); } .card { padding: 18px 16px; border-radius: 26px; }
@@ -114,3 +113,27 @@ body:not(.ready) :is(.card, .stat, .note) { animation: rise .6s var(--ease) back
 }
 @media (hover: none) { .stat:hover, .foods button:hover { transform: none !important; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+.quick body:not(.ready) * { transition: none !important; }
+
+/* ---------- the same on both pages: keep this block equal in style.css and fit.css ---------- */
+.top { min-height: 66px; } .brand { gap: 18px; } .brand h1 { font: 600 19px/30px "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: 0; white-space: nowrap; }
+.apps { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0; flex: none; width: 176px; height: 42px; padding: 3px; border: 1px solid #ffffff1c; border-radius: 99px; background: #ffffff0d; }
+.apps a, .apps a[aria-current] { position: relative; display: grid; place-items: center; padding: 0; border-radius: 99px; background: none; box-shadow: none; font: 600 14px/20px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; letter-spacing: 0; color: #93ab9f; text-decoration: none; -webkit-tap-highlight-color: transparent; } .apps a[aria-current] { color: #c9f7df; }
+.apps i { pointer-events: none; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 99px; background: linear-gradient(180deg, #45e69c40, #45e69c1a); box-shadow: inset 0 0 0 1px #45e69c59; } .apps a:last-child[aria-current] ~ i, .apps:has(a:last-of-type[aria-current]) i { transform: translateX(100%); }
+#sync { height: 40px; min-height: 40px; padding: 0 16px; font: 400 14px/20px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; white-space: nowrap; }
+.hop { display: none; }
+@media (max-width: 1280px) { .brand h1, .brand h1 a { font-size: 0; gap: 0; } }
+@media (max-width: 1100px) { .brand h1 { display: none; } }
+@media (max-width: 720px) {
+  .top { min-height: 0; padding: max(10px, env(safe-area-inset-top)) 14px 0; gap: 10px; }
+  .tabs { inset: auto 78px calc(12px + env(safe-area-inset-bottom)) 10px; height: 68px; } .tabs button { min-height: 0; padding: 0; align-content: center; font: 400 12px/16px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; letter-spacing: -.01em; } .tabs .ico, .hop .ico { width: 22px; height: 22px; }
+  .hop { position: fixed; z-index: 5; right: 10px; bottom: calc(12px + env(safe-area-inset-bottom)); width: 62px; height: 68px; display: grid; justify-items: center; align-content: center; gap: 2px; border: 1px solid #45e69c59; border-radius: 28px; background: linear-gradient(180deg, #1c5b3ee6, #0c2c1de6); color: #c9f7df; font: 600 12px/16px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; text-decoration: none; box-shadow: 0 16px 40px #000c; transition: transform .15s; -webkit-tap-highlight-color: transparent; } .hop:active { transform: scale(.93); }
+}
+/* Finance sits on the left and Fitness on the right. The header and the dock stay still while the page moves. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+.brand h1 { view-transition-name: brand; } .apps { view-transition-name: apps; } .apps i { view-transition-name: here; } #sync { view-transition-name: sync; } .tabs { view-transition-name: dock; } .hop { view-transition-name: hop; }
+::view-transition { background: #030605; } ::view-transition-group(*) { animation-duration: .36s; animation-timing-function: cubic-bezier(.32, .72, 0, 1); }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation: .36s cubic-bezier(.32, .72, 0, 1) both; } ::view-transition-old(root) { animation-name: side-out; } ::view-transition-new(root) { animation-name: side-in; }
+@keyframes side-out { to { transform: translateX(-70px); opacity: 0; } } @keyframes side-in { from { transform: translateX(70px); opacity: 0; } }
+@media (max-width: 720px) { @keyframes side-out { to { transform: translateX(-100%); opacity: 1; } } @keyframes side-in { from { transform: translateX(100%); opacity: 1; } } }
+@media (max-width: 720px) { .top { padding-bottom: 10px; } }

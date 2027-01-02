@@ -12,11 +12,12 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fit.css">
+<link rel="expect" href="#end" blocking="render">
 </head>
 <body data-tab="home">
 <div class="glow" aria-hidden="true"><i></i><i></i></div>
 <header class="top">
-  <div class="brand"><h1><img src="icon.svg" alt="" width="30" height="30">TrackBud</h1><nav class="apps" aria-label="Parts"><a href="./">Finance</a><a href="fit.html" aria-current="page">Fitness</a></nav></div>
+  <div class="brand"><h1><img src="icon.svg" alt="" width="30" height="30">TrackBud</h1><nav class="apps" aria-label="Parts"><a href="./">Finance</a><a href="fit.html" aria-current="page">Fitness</a><i></i></nav></div>
   <div class="strip" id="strip" role="group" aria-label="Choose a day"></div>
   <div class="right"><button type="button" class="pill" id="sync" data-act="sync"></button><button type="button" class="orb" id="undo" data-act="undo" data-icon="undo" aria-label="Undo" title="Take back the last change" hidden></button><button type="button" class="orb wide" data-act="week" data-icon="calendar" aria-label="Week" title="Week"></button><button type="button" class="orb wide" data-act="more" data-icon="sliders" aria-label="Settings" title="Settings"></button></div>
 </header>
@@ -42,6 +43,7 @@
   <section id="day" aria-label="Day"></section>
 </main>
 <nav class="tabs" aria-label="Pages"><i class="slide"></i><button type="button" data-act="tab" data-id="home" data-icon="home">Home</button><button type="button" data-act="tab" data-id="food" data-icon="bowl">Food</button><button type="button" data-act="tab" data-id="train" data-icon="dumbbell">Training</button><button type="button" data-act="tab" data-id="day" data-icon="calendar">Day</button></nav>
+<a class="hop" href="./" data-icon="wallet" aria-label="Go to Finance">Finance</a>
 <dialog id="dlg" aria-labelledby="dlg-title"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="icons.js"></script>
@@ -49,5 +51,6 @@
 <script src="qr.js"></script>
 <script src="sync.js"></script>
 <script src="fit.js"></script>
+<i id="end" hidden></i>
 </body>
 </html>
