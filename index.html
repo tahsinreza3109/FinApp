@@ -7,24 +7,24 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#06120d">
+<meta name="theme-color" content="#030605">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
 <header class="top">
-  <div class="brand"><h1><a href="#home">TrackBud</a></h1><nav class="apps" aria-label="Parts"><a href="./" aria-current="page">Money</a><a href="fit.html">Fitness</a></nav></div>
-  <div class="stepper"><button type="button" data-act="month" data-id="-1" aria-label="Month before">‹</button><strong id="month"></strong><button type="button" data-act="month" data-id="1" aria-label="Month after">›</button></div>
-  <div class="right"><button type="button" class="quiet" id="sync" data-act="sync"></button><button type="button" class="quiet" id="undo" data-act="undo" title="Take back the last change" hidden>Undo</button><a class="quiet" id="to-entries" href="#entries">Entries</a></div>
+  <div class="brand"><h1><a href="#home"><img src="icon.svg" alt="" width="30" height="30">TrackBud</a></h1><nav class="apps" aria-label="Parts"><a href="./" aria-current="page">Finance</a><a href="fit.html">Fitness</a></nav></div>
+  <div class="stepper"><button type="button" data-act="month" data-id="-1" aria-label="Month before" data-icon="left"></button><strong id="month"></strong><button type="button" data-act="month" data-id="1" aria-label="Month after" data-icon="right"></button></div>
+  <div class="right"><button type="button" class="quiet" id="sync" data-act="sync"></button><button type="button" class="quiet" id="undo" data-act="undo" title="Take back the last change" data-icon="undo" hidden>Undo</button><a class="quiet" id="to-entries" data-icon="list" href="#entries">Entries</a></div>
 </header>
 <main id="home">
   <div class="side">
     <section id="tiles" class="tiles" aria-label="What I have"></section>
     <section class="panel grow" id="in">
-      <h2>Money in</h2>
+      <h2 data-icon="income">Money in</h2>
       <div id="usual" class="chips"></div>
       <form data-form="income" novalidate autocomplete="off">
         <div class="two"><label class="field"><span>From</span><input name="name" maxlength="60" list="names" placeholder="Salary"></label><label class="field"><span>Amount</span><span class="money-in"><b aria-hidden="true">৳</b><input name="amount" inputmode="decimal" autocomplete="off" placeholder="0"></span></label></div>
@@ -38,7 +38,7 @@
   </div>
   <div class="side">
     <section class="panel" id="move">
-      <h2>Move money</h2>
+      <h2 data-icon="swap">Move money</h2>
       <form data-form="transfer" novalidate autocomplete="off">
         <div class="two"><fieldset class="pick"><legend>From</legend><div><label><input type="radio" name="account" value="bank" checked><span>Bank</span></label><label><input type="radio" name="account" value="cash"><span>Cash</span></label><label><input type="radio" name="account" value="wallet"><span>Wallet</span></label></div></fieldset><fieldset class="pick"><legend>To</legend><div><label><input type="radio" name="to" value="bank"><span>Bank</span></label><label><input type="radio" name="to" value="cash"><span>Cash</span></label><label><input type="radio" name="to" value="wallet" checked><span>Wallet</span></label></div></fieldset></div>
         <p class="error" role="alert"></p>
@@ -51,9 +51,10 @@
   </div>
 </main>
 <main id="entries" hidden></main>
-<nav class="tabs" aria-label="Pages"><button type="button" data-act="tab" data-id="home">Home</button><button type="button" data-act="tab" data-id="move">Move</button><button type="button" data-act="tab" data-id="in">Money in</button><button type="button" data-act="tab" data-id="owes">Owed</button><button type="button" data-act="tab" data-id="entries">Entries</button></nav>
+<nav class="tabs" aria-label="Pages"><button type="button" data-act="tab" data-id="home" data-icon="home">Home</button><button type="button" data-act="tab" data-id="move" data-icon="swap">Move</button><button type="button" data-act="tab" data-id="in" data-icon="income">Money in</button><button type="button" data-act="tab" data-id="owes" data-icon="receipt">Owed</button><button type="button" data-act="tab" data-id="entries" data-icon="list">Entries</button></nav>
 <dialog id="dlg" aria-labelledby="dlg-title"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
+<script src="icons.js"></script>
 <script src="logic.js"></script>
 <script src="qr.js"></script>
 <script src="sync.js"></script>

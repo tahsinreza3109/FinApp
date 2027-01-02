@@ -126,7 +126,7 @@ function totalTile() {
   if (days.length > 1) {
     const v = days.map(x => x.total), lo = Math.min(...v), span = Math.max(...v) - lo || 1, diff = L.r2(total - v[0]);
     const pts = v.map((n, i) => `${(i / (v.length - 1) * 300).toFixed(1)},${(52 - (n - lo) / span * 44).toFixed(1)}`).join(' ');
-    line = `<svg class="line" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f260" stop-opacity=".38"/><stop offset="1" stop-color="#c8f260" stop-opacity="0"/></linearGradient></defs>
+    line = `<svg class="line" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#45e69c" stop-opacity=".38"/><stop offset="1" stop-color="#45e69c" stop-opacity="0"/></linearGradient></defs>
       <polygon fill="url(#under)" points="0,60 ${pts} 300,60"/><polyline points="${pts}"/></svg><i class="dot"></i>`;
     since = `<small>${diff ? `${fmt(Math.abs(diff))} ${diff > 0 ? 'more' : 'less'} than` : 'Same as'} on ${asDate(days[0].date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</small>`;
   }
@@ -180,7 +180,7 @@ function ring({ parts, tag, total }) {
 
 function spendingHTML() {
   const s = scope(), full = S.month >= L.FIRST_MONTH, when = s.week ? `${weekName(s.week)} ${monthName(S.month)}` : full ? monthName(S.month) : 'Since 29 December';
-  return `<div class="head"><h2>Spent</h2><p class="hint"><span>${when}${s.week || s.tag ? '' : ', moved into the wallet'}</span>${s.list.length ? '<button type="button" class="link" data-act="list">See list</button>' : ''}${s.week || s.tag ? '<button type="button" class="link lit" data-act="all">Show all</button>' : ''}</p></div>
+  return `<div class="head"><h2>${icon('pie')}Spent</h2><p class="hint"><span>${when}${s.week || s.tag ? '' : ', moved into the wallet'}</span>${s.list.length ? '<button type="button" class="link" data-act="list">See list</button>' : ''}${s.week || s.tag ? '<button type="button" class="link lit" data-act="all">Show all</button>' : ''}</p></div>
     <div class="charts">${ring(s)}${weekChart(s)}</div>`;
 }
 // Redraws the two charts only, and keeps the keyboard where it was.
@@ -193,7 +193,7 @@ function drawSpending() {
 
 function owesHTML() {
   const d = L.debts(S.data);
-  const half = (side, title, empty) => `<div><div class="head"><h2>${title}</h2><button type="button" data-act="debt" data-id="${side}" aria-label="Add to: ${title}">Add</button></div>
+  const half = (side, title, empty) => `<div><div class="head"><h2>${icon('receipt')}${title}</h2><button type="button" data-act="debt" data-id="${side}" aria-label="Add to: ${title}">Add</button></div>
     ${figure('owe-' + side, L.sum(d[side], p => p.left))}
     ${d[side].length ? `<ul class="rows">${d[side].map((p, i) => `<li><i class="mini who">${esc([...p.who][0].toUpperCase())}</i><span>${esc(p.who)}</span><strong>${fmt(p.left)}</strong><button type="button" class="link" data-act="payback" data-id="${side}:${i}">Paid back</button></li>`).join('')}</ul>` : `<p class="hint">${empty}</p>`}</div>`;
   return half('me', 'Owed to me', 'Nobody owes you.') + half('them', 'I owe', 'You owe nobody.');
@@ -276,7 +276,7 @@ function fly(from, to) {
     n.animate([{ transform: 'rotate(-12deg) scale(.6)', opacity: 0 }, { opacity: 1, offset: .15 }, { transform: `translate(${dx / 2}px, ${dy / 2 - 70}px) rotate(10deg)`, opacity: 1, offset: .5 }, { transform: `translate(${dx}px, ${dy}px) rotate(24deg) scale(.6)`, opacity: 0 }],
       { duration: 750, delay: i * 90, easing: 'ease-in-out', fill: 'both' }).onfinish = () => n.remove();
   }
-  spot(to).animate([{ transform: 'scale(1)' }, { transform: 'scale(1.025)', borderColor: '#c8f260' }, { transform: 'scale(1)' }], { duration: 420, delay: 720, easing: 'ease-out' });
+  spot(to).animate([{ transform: 'scale(1)' }, { transform: 'scale(1.025)', borderColor: '#45e69c' }, { transform: 'scale(1)' }], { duration: 420, delay: 720, easing: 'ease-out' });
 }
 
 /* ---------- Entries ---------- */
@@ -293,7 +293,7 @@ function describe(e) {
 const canEdit = e => ['income', 'transfer', 'opening', 'debt'].includes(e.type);
 function renderEntries() {
   const es = sorted(S.data.entries.filter(e => !(e.type === 'opening' && e.account === 'wallet')));
-  $('#entries').innerHTML = `<section class="panel"><h2>Entries</h2>${es.length ? `<ul class="rows all">${es.map(e => {
+  $('#entries').innerHTML = `<section class="panel"><h2>${icon('list')}Entries</h2>${es.length ? `<ul class="rows all">${es.map(e => {
     const [a, b] = describe(e);
     return `<li>${e.who ? `<i class="mini who">${esc([...e.who][0].toUpperCase())}</i>` : mini(e.type === 'transfer' ? e.to : e.account || 'wallet')}<small>${dayName(e.date)}</small><span>${esc(a)}<small>${esc(b)}${e.note ? `. ${esc(e.note)}` : ''}</small></span><strong>${fmt(e.amount)}</strong>
       <span class="acts">${canEdit(e) ? `<button type="button" class="link" data-act="edit" data-id="${e.id}">Edit</button>` : ''}${e.type === 'opening' ? '' : `<button type="button" class="link" data-act="del" data-id="${e.id}">Delete</button>`}</span></li>`;

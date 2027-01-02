@@ -7,43 +7,44 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#030605">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fit.css">
 </head>
 <body data-tab="home">
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
 <header class="top">
-  <div class="brand"><h1>TrackBud</h1><nav class="apps" aria-label="Parts"><a href="./">Money</a><a href="fit.html" aria-current="page">Fitness</a></nav></div>
+  <div class="brand"><h1><img src="icon.svg" alt="" width="30" height="30">TrackBud</h1><nav class="apps" aria-label="Parts"><a href="./">Finance</a><a href="fit.html" aria-current="page">Fitness</a></nav></div>
   <div class="strip" id="strip" role="group" aria-label="Choose a day"></div>
-  <div class="right"><button type="button" class="quiet" id="sync" data-act="sync"></button><button type="button" class="quiet" id="undo" data-act="undo" hidden>Undo</button><button type="button" class="quiet wide" data-act="week">Week</button><button type="button" class="quiet wide" data-act="more">Settings</button></div>
+  <div class="right"><button type="button" class="pill" id="sync" data-act="sync"></button><button type="button" class="orb" id="undo" data-act="undo" data-icon="undo" aria-label="Undo" title="Take back the last change" hidden></button><button type="button" class="orb wide" data-act="week" data-icon="calendar" aria-label="Week" title="Week"></button><button type="button" class="orb wide" data-act="more" data-icon="sliders" aria-label="Settings" title="Settings"></button></div>
 </header>
 <main>
-  <section id="hero" aria-label="Weight">
-    <svg id="path" role="img" aria-label="Weight from the start to the goal date"></svg>
-    <div class="goal" id="goal"></div>
-    <div class="now"><button type="button" class="big" data-act="log" data-id="weight"><span id="kg">0.0</span><small>kg</small></button><p id="kg-note"></p><button type="button" class="primary" id="kg-add" data-act="log" data-id="weight"></button></div>
-    <div id="tip" hidden></div>
+  <section id="hero" class="card" aria-label="Weight">
+    <div class="now"><h2 data-icon="scale">Weight</h2><button type="button" class="big" data-act="log" data-id="weight"><span id="kg">0.0</span><small>kg</small></button><p id="kg-note"></p><button type="button" class="primary" id="kg-add" data-act="log" data-id="weight"></button></div>
+    <div class="plot"><div class="plothead"><div id="goal"></div><div class="seg" role="group" aria-label="Show"><button type="button" data-act="range" data-id="all" aria-pressed="true">To goal</button><button type="button" data-act="range" data-id="month" aria-pressed="false">Month</button></div></div>
+      <div class="canvas"><svg id="path" role="img" aria-label="Weight from the start to the goal date"></svg><div id="tip" hidden></div></div></div>
   </section>
-  <div class="cols">
-    <section id="food" aria-label="Food">
-      <header><h2 id="food-title">Food</h2><p id="kcal"></p></header>
-      <div class="meter" id="m-kcal"><i></i></div>
-      <div class="meter thin" id="m-protein"><i></i></div>
-      <div class="find"><input id="find" type="search" placeholder="Find or add a food" aria-label="Find or add a food" autocomplete="off" maxlength="40"></div>
-      <div class="chips" id="pick"></div>
-      <ul id="eaten"></ul>
-      <details id="guide"><summary>My plan for today</summary><dl></dl></details>
-    </section>
-    <section id="train" aria-label="Training"></section>
-    <section id="day" aria-label="Day"></section>
-  </div>
+  <section id="rings" class="card" aria-label="The day so far">
+    <div class="dialwrap"><svg viewBox="0 0 200 200" aria-hidden="true"><g></g></svg><p id="ring-mid"></p></div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <section id="food" class="card" aria-label="Food">
+    <header><h2 id="food-title"></h2><p id="kcal"></p></header>
+    <div class="stack" id="stack"></div>
+    <label class="find" data-icon="search"><input id="find" type="search" placeholder="Find or add a food" aria-label="Find or add a food" autocomplete="off" maxlength="40"></label>
+    <div class="foods" id="pick"></div>
+    <ul id="eaten"></ul>
+    <details id="guide"><summary data-icon="down">My plan for today</summary><dl></dl></details>
+  </section>
+  <section id="train" class="card" aria-label="Training"></section>
+  <section id="day" aria-label="Day"></section>
 </main>
-<nav class="tabs" aria-label="Pages"><button type="button" data-act="tab" data-id="home">Weight</button><button type="button" data-act="tab" data-id="food">Food</button><button type="button" data-act="tab" data-id="train">Training</button><button type="button" data-act="tab" data-id="day">Day</button></nav>
+<nav class="tabs" aria-label="Pages"><i class="slide"></i><button type="button" data-act="tab" data-id="home" data-icon="home">Home</button><button type="button" data-act="tab" data-id="food" data-icon="bowl">Food</button><button type="button" data-act="tab" data-id="train" data-icon="dumbbell">Training</button><button type="button" data-act="tab" data-id="day" data-icon="calendar">Day</button></nav>
 <dialog id="dlg" aria-labelledby="dlg-title"></dialog>
-<dialog id="gym" aria-labelledby="gym-title"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
+<script src="icons.js"></script>
 <script src="fit-logic.js"></script>
 <script src="qr.js"></script>
 <script src="sync.js"></script>

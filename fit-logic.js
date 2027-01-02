@@ -5,7 +5,7 @@ const L = (() => {
   const addDays = (s, n) => new Date(toMs(s) + n * DAY).toISOString().slice(0, 10);
   const diff = (a, b) => Math.round((toMs(b) - toMs(a)) / DAY);
   const weekday = s => new Date(toMs(s)).getUTCDay();
-  const weekStart = s => addDays(s, -((weekday(s) + 1) % 7)); // Saturday to Friday, so a week closes with the Friday check-in
+  const weekStart = s => addDays(s, -weekday(s)); // Sunday to Saturday
   const mean = l => l.length ? l.reduce((a, b) => a + b, 0) / l.length : null;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
