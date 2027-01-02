@@ -1,5 +1,5 @@
 'use strict';
-/* One set of line icons for both pages, drawn on a 24 by 24 grid. */
+/* What both pages share: the line icons, drawn on a 24 by 24 grid, and the move from tab to tab on a phone. */
 const ICON = {
   home: 'M4 11 12 4l8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19zM9.5 20.5V15h5v5.5',
   scale: 'M6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11A2.5 2.5 0 0 1 6.5 4zM7.5 11.5a4.7 4.7 0 0 1 9 0zM12 11.5l1.5-2.5',
@@ -42,3 +42,40 @@ const ICON = {
 };
 const icon = name => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[name] || ICON.plate}"/></svg>`;
 for (const el of document.querySelectorAll('[data-icon]')) el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon));
+
+/* On a phone the pages sit side by side in the order of the tabs. A tab or a swipe slides to the next one. */
+(() => {
+  const PHONE = matchMedia('(max-width: 700px)'), CALM = matchMedia('(prefers-reduced-motion: reduce)'), GLIDE = 'cubic-bezier(.32, .72, 0, 1)';
+  const tabs = [...document.querySelectorAll('.tabs button')], at = () => tabs.findIndex(b => b.dataset.id === document.body.dataset.tab), page = () => document.querySelector('main:not([hidden])');
+  let now = at(), hold = null;
+  const mark = () => tabs[0].parentElement.style.setProperty('--i', Math.max(0, at()));
+  const glide = (from, seen) => { if (PHONE.matches && !CALM.matches) page().animate([{ transform: `translate3d(${from}px, 0, 0)`, opacity: seen }, { transform: 'none', opacity: 1 }], { duration: 460, easing: GLIDE }); };
+  new MutationObserver(() => {
+    const next = at(), was = now; if (next === was) return;
+    now = next; mark(); if (was >= 0) glide(Math.sign(next - was) * Math.min(150, innerWidth * 0.36), 0);
+  }).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
+  mark();
+  // The finger pulls the page along. Charts, rulers and text boxes keep their own sideways moves.
+  const pull = dx => { const m = page(); m.style.transform = dx ? `translate3d(${dx}px, 0, 0)` : ''; m.style.opacity = dx ? 1 - Math.min(0.5, Math.abs(dx) / innerWidth) : ''; };
+  document.addEventListener('touchstart', e => {
+    const ok = PHONE.matches && e.touches.length === 1 && !e.target.closest('.top, .tabs, dialog, .canvas, .tile.total, :is(input, textarea, select):focus');
+    hold = ok ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: e.timeStamp, dx: 0, on: false } : null;
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!hold) return;
+    const dx = e.touches[0].clientX - hold.x, dy = e.touches[0].clientY - hold.y;
+    if (!hold.on) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) { hold = null; return; }
+      if (Math.abs(dx) < 12) return;
+      hold.on = true;
+    }
+    hold.dx = tabs[now - Math.sign(dx)] ? dx : dx * 0.2; pull(hold.dx);
+  }, { passive: true });
+  const drop = e => {
+    const h = hold; hold = null; if (!h?.on) return;
+    const next = tabs[now - Math.sign(h.dx)], far = Math.abs(h.dx) > innerWidth * 0.24 || (Math.abs(h.dx) > 36 && Math.abs(h.dx) / (e.timeStamp - h.t) > 0.45);
+    pull(0);
+    if (e.type === 'touchend' && next && far) next.click(); else glide(h.dx, 1);
+  };
+  document.addEventListener('touchend', drop); document.addEventListener('touchcancel', drop);
+})();

@@ -371,7 +371,7 @@ const ACTS = {
   lift: id => { S.lift = S.lift === id ? null : id; drawTrain(); $(`[data-act=lift][data-id="${CSS.escape(id)}"]`)?.focus({ preventScroll: true }); },
   pick: id => { S.date = id; render(); },
   shift: id => { const k = L.addDays(S.date, +id); S.date = k > today() ? today() : k; render(); },
-  tab: id => { document.body.dataset.tab = id; $$('.tabs button').forEach((b, i) => { b.setAttribute('aria-current', b.dataset.id === id); if (b.dataset.id === id) $('.tabs').style.setProperty('--i', i); }); scrollTo(0, 0); if (id === 'home') drawPath(); },
+  tab: id => { document.body.dataset.tab = id; $$('.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.id === id)); scrollTo(0, 0); if (id === 'home') drawPath(); },
   // Takes back this page's last change only. Anything that arrived from another device since then stays.
   undo: () => { const u = S.undo; S.undo = null; if (u) change(d => stamp(L.join(d, L.merge(L.items(u.after), L.items(d), L.items(u.before))), d), { undo: false }); toast('Taken back.'); },
   ...SYNC_ACTS,
