@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TrackBud, Fitness</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fit.css">
+</head>
+<body data-tab="home">
+<header class="top">
+  <div class="brand"><h1>TrackBud</h1><nav class="apps" aria-label="Parts"><a href="./">Money</a><a href="fit.html" aria-current="page">Fitness</a></nav></div>
+  <div class="strip" id="strip" role="group" aria-label="Choose a day"></div>
+  <div class="right"><button type="button" class="quiet" id="sync" data-act="sync"></button><button type="button" class="quiet" id="undo" data-act="undo" hidden>Undo</button><button type="button" class="quiet wide" data-act="week">Week</button><button type="button" class="quiet wide" data-act="more">Settings</button></div>
+</header>
+<main>
+  <section id="hero" aria-label="Weight">
+    <svg id="path" role="img" aria-label="Weight from the start to the goal date"></svg>
+    <div class="goal" id="goal"></div>
+    <div class="now"><button type="button" class="big" data-act="log" data-id="weight"><span id="kg">0.0</span><small>kg</small></button><p id="kg-note"></p><button type="button" class="primary" id="kg-add" data-act="log" data-id="weight"></button></div>
+    <div id="tip" hidden></div>
+  </section>
+  <div class="cols">
+    <section id="food" aria-label="Food">
+      <header><h2 id="food-title">Food</h2><p id="kcal"></p></header>
+      <div class="meter" id="m-kcal"><i></i></div>
+      <div class="meter thin" id="m-protein"><i></i></div>
+      <div class="find"><input id="find" type="search" placeholder="Find or add a food" aria-label="Find or add a food" autocomplete="off" maxlength="40"></div>
+      <div class="chips" id="pick"></div>
+      <ul id="eaten"></ul>
+      <details id="guide"><summary>My plan for today</summary><dl></dl></details>
+    </section>
+    <section id="train" aria-label="Training"></section>
+    <section id="day" aria-label="Day"></section>
+  </div>
+</main>
+<nav class="tabs" aria-label="Pages"><button type="button" data-act="tab" data-id="home">Weight</button><button type="button" data-act="tab" data-id="food">Food</button><button type="button" data-act="tab" data-id="train">Training</button><button type="button" data-act="tab" data-id="day">Day</button></nav>
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+<dialog id="gym" aria-labelledby="gym-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="fit-logic.js"></script>
+<script src="qr.js"></script>
+<script src="sync.js"></script>
+<script src="fit.js"></script>
+</body>
+</html>

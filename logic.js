@@ -114,7 +114,7 @@
 
   function validate(d) {
     const bad = m => { throw new Error(m); };
-    if (!d || typeof d !== 'object' || d.app !== 'money-tracker' || d.version !== 1) bad('This is not a FinApp backup.');
+    if (!d || typeof d !== 'object' || d.app !== 'money-tracker' || d.version !== 1) bad('This is not a money backup.');
     if (!Array.isArray(d.entries) || !Array.isArray(d.categories)) bad('The backup is damaged.');
     const ids = new Set(), opened = new Set();
     d.entries.forEach(e => {

@@ -134,3 +134,9 @@ dialog[open] { animation: rise .2s ease-out; } @keyframes rise { from { opacity:
   #toast { bottom: calc(84px + env(safe-area-inset-bottom)); } dialog { padding: 20px; }
 }
 @media (hover: none) { .tile[data-act]:hover { transform: none; } }
+
+
+/* ---------- Money and Fitness ---------- */
+@view-transition { navigation: auto; }
+.brand { display: flex; align-items: center; gap: 20px; } .apps { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 99px; background: #ffffff0f; } .apps a { padding: 6px 15px; border-radius: 99px; color: var(--soft); font-size: .95rem; } .apps a:hover { color: var(--ink); } .apps [aria-current] { background: var(--lime); color: var(--dark); font-weight: 600; }
+@media (max-width: 700px) { .brand h1 { display: none; } .apps a { padding: 9px 15px; } }

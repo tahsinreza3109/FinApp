@@ -5,6 +5,11 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};
 const NAMES = { bank: 'Bank', cash: 'Cash', wallet: 'Wallet' };
 // On the laptop the entries live in a file, through server.py. The hosted page keeps them in the browser.
 const LOCAL = location.hostname === '127.0.0.1' || location.port === '8737';
+const BOX = {
+  file: 'finapp.json', mark: 'finapp', items: d => d.entries, join: (d, entries) => ({ ...d, entries }), merge: (...a) => mergeEntries(...a), same: (a, b) => doc(a) === doc(b), fresh: entries => ({ ...L.blank(), entries }),
+  labels: l => { setLabels(l); if (!LOCAL) keep('finapp.labels', l); },
+  after: () => { const over = L.overpaid(S.data); if (over) toast(`${over.who} was paid back more than was owed. Delete one of the two in Entries.`, { bad: true }); },
+};
 const S = { labels: null, tab: 'home', data: null, test: false, month: null, dlg: null, saving: false };
 
 /* ---------- small helpers ---------- */
@@ -64,7 +69,7 @@ async function write(data, baseRev, reason) {
   try {
     res = await fetch('api/data', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ baseRev, data, reason }) });
   } catch {
-    throw new Error('FinApp is not running. Open it again from the desktop shortcut, then retry here.');
+    throw new Error('TrackBud is not running. Open it again from the desktop shortcut, then retry here.');
   }
   if (res.status === 409) return null;
   const body = await res.json();
@@ -416,7 +421,7 @@ const ACTS = {
   export: () => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(S.data, null, 1)], { type: 'application/json' }));
-    a.download = `finapp-backup-${today()}.json`;
+    a.download = `money-backup-${today()}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   },
@@ -428,7 +433,7 @@ async function importFile(input) {
   if (!file) return;
   try {
     let d;
-    try { d = JSON.parse(await file.text()); } catch { throw new Error('This is not a FinApp backup.'); }
+    try { d = JSON.parse(await file.text()); } catch { throw new Error('This is not a money backup.'); }
     L.validate(L.tidy(d));
     if (!confirm(`Replace what is here now with the ${d.entries.length} entries in this file? A copy of the current data is kept in the backups folder.`)) return;
     await commit(() => d, 'Backup restored.', { reason: 'import' });
